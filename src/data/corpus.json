@@ -1,9 +1,9 @@
 {
-  "generatedAtUtc": "2026-08-15T04:24:56.695Z",
+  "generatedAtUtc": "2026-08-26T21:50:25.809Z",
   "corpus": {
     "totalRuns": {
-      "value": 18,
-      "display": "18",
+      "value": 20,
+      "display": "20",
       "label": "runs",
       "source": "conductor history --json --limit 0"
     },
@@ -14,40 +14,40 @@
       "source": "anonymise.json"
     },
     "totalSessions": {
-      "value": 340,
-      "display": "340",
+      "value": 387,
+      "display": "387",
       "label": "sessions",
       "source": "conductor history --json --limit 0"
     },
     "costedSessions": {
-      "value": 314,
-      "display": "314",
+      "value": 351,
+      "display": "351",
       "label": "sessions that recorded agent tokens",
       "source": "run.db, opened read-only",
-      "note": "of 340 sessions in all; the rest recorded no agent spend at all"
+      "note": "of 387 sessions in all; the rest recorded no agent spend at all"
     },
     "totalCheckpointsDone": {
-      "value": 287,
-      "display": "287/300",
+      "value": 340,
+      "display": "340/356",
       "label": "checkpoints closed",
       "source": "conductor history --json --limit 0"
     },
     "totalCheckpointsPlanned": {
-      "value": 300,
-      "display": "300",
+      "value": 356,
+      "display": "356",
       "label": "checkpoints planned",
       "source": "conductor history --json --limit 0"
     },
     "totalEngineTime": {
-      "value": 504907785,
-      "display": "5d 20h",
+      "value": 582422500,
+      "display": "6d 17h",
       "label": "of engine time",
       "source": "run.db, opened read-only",
-      "note": "every session's duration added up, across all 18 runs; runs that overlapped are counted in both"
+      "note": "every session's duration added up, across all 20 runs; runs that overlapped are counted in both"
     },
     "corpusSpan": {
-      "value": 2126697007,
-      "display": "24d 14h",
+      "value": 3358727319,
+      "display": "38d 20h",
       "label": "from the first session to the last",
       "source": "run.db, opened read-only",
       "note": "the calendar the whole corpus happened in, not the time anything was working"
@@ -59,85 +59,85 @@
       "source": "run.db, opened read-only"
     },
     "corpusLastDay": {
-      "value": 1785936700871,
-      "display": "5 Aug 2026",
+      "value": 1787168731183,
+      "display": "19 Aug 2026",
       "label": "last session in the corpus",
       "source": "run.db, opened read-only"
     },
     "totalCostUsd": {
-      "value": 3016.29,
-      "display": "$3,016.29",
+      "value": 3487.85,
+      "display": "$3,487.85",
       "label": "spent across the corpus",
       "source": "conductor history --json --limit 0"
     },
     "totalAgentCostUsd": {
-      "value": 3014.8,
-      "display": "$3,014.80",
+      "value": 3485.93,
+      "display": "$3,485.93",
       "label": "on the delivering agent",
       "source": "run.db, opened read-only",
       "note": "the sessions that did the work, metered by the agent CLI's own token accounting"
     },
     "totalGateCostUsd": {
-      "value": 1.26,
-      "display": "$1.26",
+      "value": 1.65,
+      "display": "$1.65",
       "label": "on running the gates",
       "source": "run.db, opened read-only",
       "note": "the batteries themselves: real commands, real exit codes, no model in the loop"
     },
     "totalAdvisorCostUsd": {
-      "value": 0.24,
-      "display": "$0.24",
+      "value": 0.26,
+      "display": "$0.26",
       "label": "on the advisor lane",
       "source": "run.db, opened read-only",
       "note": "priced by the engine at a flat rate per second of advisor wall-clock, not metered from the model — an estimate of a lane whose real cost is too small for the ledger to have measured"
     },
     "totalTokensIn": {
-      "value": 47519457,
-      "display": "47.5M",
+      "value": 54263907,
+      "display": "54.3M",
       "label": "tokens in",
       "source": "run.db, opened read-only"
     },
     "totalTokensOut": {
-      "value": 17836986,
-      "display": "17.8M",
+      "value": 20969584,
+      "display": "21M",
       "label": "tokens out",
       "source": "run.db, opened read-only"
     },
     "totalCacheRead": {
-      "value": 3841199780,
-      "display": "3.8B",
+      "value": 4444208307,
+      "display": "4.4B",
       "label": "cache read",
       "source": "run.db, opened read-only"
     },
     "totalTokens": {
-      "value": 3906556223,
-      "display": "3.9B",
+      "value": 4519441798,
+      "display": "4.5B",
       "label": "tokens",
       "source": "run.db, opened read-only",
       "note": "in, out and cache read together across the whole corpus"
     },
     "totalCacheReadShare": {
-      "value": 0.9832700621034938,
+      "value": 0.9833533665521939,
       "display": "98.3%",
       "label": "of the corpus's tokens were cache reads",
       "source": "run.db, opened read-only",
       "note": "cache read over cache read plus in plus out; the three counts are published beside it"
     },
     "totalGatesGreen": {
-      "value": 648,
-      "display": "648/677",
+      "value": 781,
+      "display": "781/813",
       "label": "gates green",
       "source": "run.db, opened read-only"
     },
     "totalGatesRun": {
-      "value": 677,
-      "display": "677",
+      "value": 813,
+      "display": "813",
       "label": "gates run",
       "source": "run.db, opened read-only"
     },
     "totalGatesRed": {
-      "value": 29,
-      "display": "29",
+      "value": 32,
+      "display": "32",
       "label": "gates red",
       "source": "run.db, opened read-only"
     },
@@ -163,8 +163,8 @@
       "note": "an exit status the command did not choose — a process that died starting up, in tens of milliseconds, rather than a check that ran and said no"
     },
     "runsWithARedGate": {
-      "value": 6,
-      "display": "6/18",
+      "value": 8,
+      "display": "8/20",
       "label": "runs that ever saw a red gate",
       "source": "run.db, opened read-only",
       "note": "the other runs' batteries were green every time they ran"
@@ -180,11 +180,11 @@
       "display": "53",
       "label": "sessions ended by being rolled over",
       "source": "run.db, opened read-only",
-      "note": "counted from the sessions table's own outcome column, out of 340 sessions in the corpus"
+      "note": "counted from the sessions table's own outcome column, out of 387 sessions in the corpus"
     },
     "sessionsThatDidNot": {
-      "value": 287,
-      "display": "287",
+      "value": 334,
+      "display": "334",
       "label": "sessions ended some other way",
       "source": "run.db, opened read-only",
       "note": "the comparison population: every session in the corpus whose outcome was not a rollover"
@@ -222,85 +222,85 @@
       "note": "the one field that faces forwards rather than back, and the one field a rollover almost always has"
     },
     "othersWithACommit": {
-      "value": 246,
-      "display": "246/287",
+      "value": 282,
+      "display": "282/334",
       "label": "of the sessions that did not roll over recorded a commit",
       "source": "run.db, opened read-only"
     },
     "othersWithAGateSummary": {
-      "value": 264,
-      "display": "264/287",
+      "value": 310,
+      "display": "310/334",
       "label": "recorded which gates they ran",
       "source": "run.db, opened read-only"
     },
     "othersWithAClaim": {
-      "value": 203,
-      "display": "203/287",
+      "value": 232,
+      "display": "232/334",
       "label": "recorded a checkpoint they closed",
       "source": "run.db, opened read-only"
     },
     "othersWithAResultSummary": {
-      "value": 273,
-      "display": "273/287",
+      "value": 319,
+      "display": "319/334",
       "label": "recorded a result summary",
       "source": "run.db, opened read-only"
     },
     "othersWithADigest": {
-      "value": 139,
-      "display": "139/287",
+      "value": 177,
+      "display": "177/334",
       "label": "recorded a digest",
       "source": "run.db, opened read-only",
       "note": "the inversion: the forward-facing field is the one a normal session most often skips, because the next session did not need it"
     },
     "totalSoftBreaks": {
-      "value": 123,
-      "display": "123",
+      "value": 132,
+      "display": "132",
       "label": "soft breaks",
       "source": "run.db, opened read-only",
       "note": "counted from SoftBreakRequested events; the sessions table's own column is empty for every run in the store"
     },
     "totalOwnerApprovals": {
-      "value": 7,
-      "display": "7",
+      "value": 8,
+      "display": "8",
       "label": "owner approvals",
       "source": "run.db, opened read-only"
     },
     "totalBugsFiled": {
-      "value": 167,
-      "display": "167",
+      "value": 193,
+      "display": "193",
       "label": "bugs filed",
       "source": "run.db, opened read-only"
     },
     "totalLedgerEntries": {
-      "value": 1100,
-      "display": "1,100",
+      "value": 1236,
+      "display": "1,236",
       "label": "ledger entries",
       "source": "run.db, opened read-only"
     },
     "cappedWindows": {
-      "value": 8,
-      "display": "8/22",
+      "value": 10,
+      "display": "10/24",
       "label": "windows that ran under a measured ceiling",
       "source": "conductor budget <run> --json",
       "note": "a window is one stretch of consecutive sessions under one cap; a run has more than one when somebody moved it"
     },
     "sessionsUnderACeiling": {
-      "value": 168,
-      "display": "168",
+      "value": 215,
+      "display": "215",
       "label": "sessions run under a ceiling",
       "source": "conductor budget <run> --json",
-      "note": "of 340 in the corpus; the rest had none in force"
+      "note": "of 387 in the corpus; the rest had none in force"
     },
     "nudgesDelivered": {
-      "value": 122,
-      "display": "122",
+      "value": 131,
+      "display": "131",
       "label": "sessions were nudged to wrap up",
       "source": "conductor budget <run> --json",
-      "note": "over 168 sessions under a ceiling"
+      "note": "over 215 sessions under a ceiling"
     },
     "nudgesHonoured": {
-      "value": 72,
-      "display": "72/122",
+      "value": 81,
+      "display": "81/131",
       "label": "of those stopped and ended clean",
       "source": "conductor budget <run> --json"
     },
@@ -319,18 +319,18 @@
       "note": "every one of them was asked to stop first, in time, and carried on anyway — the cooperative rail converted none of them"
     },
     "costPerSession": {
-      "value": 8.87,
-      "display": "$8.87",
+      "value": 9.01,
+      "display": "$9.01",
       "label": "per session",
       "source": "conductor history --json --limit 0",
-      "note": "$3,016.29 over all 340 sessions, not only the 314 that recorded agent tokens"
+      "note": "$3,487.85 over all 387 sessions, not only the 351 that recorded agent tokens"
     },
     "costPerCheckpoint": {
-      "value": 10.51,
-      "display": "$10.51",
+      "value": 10.26,
+      "display": "$10.26",
       "label": "per checkpoint closed",
       "source": "conductor history --json --limit 0",
-      "note": "$3,016.29 over the 287 checkpoints that closed, out of 300 planned"
+      "note": "$3,487.85 over the 340 checkpoints that closed, out of 356 planned"
     }
   },
   "runs": {
@@ -3594,6 +3594,369 @@
           "source": "conductor money --run <run> --json"
         }
       }
+    },
+    "the-release-era": {
+      "label": "the-release-era",
+      "scenario": "The orchestrator's own release era - seven stages of hardening and an open door for other people's plans - ended by hand at the ship stage once the release it was for was out",
+      "repoKey": "orchestrator",
+      "status": "aborted",
+      "startedUtc": "2026-08-13T16:19:04.1905701+00:00",
+      "endedUtc": "2026-08-15T08:27:09.7293136+00:00",
+      "runClosed": true,
+      "figures": {
+        "startedOn": {
+          "value": 1786640032209,
+          "display": "13 Aug 2026",
+          "label": "started",
+          "source": "run.db, opened read-only"
+        },
+        "endedOn": {
+          "value": 1786768774431,
+          "display": "15 Aug 2026",
+          "label": "ended",
+          "source": "run.db, opened read-only"
+        },
+        "engineTime": {
+          "value": 24791001,
+          "display": "6h 53m",
+          "label": "of engine time",
+          "source": "run.db, opened read-only",
+          "note": "the session durations added up — how long the machine was actually working, gaps excluded"
+        },
+        "elapsed": {
+          "value": 128742222,
+          "display": "1d 11h",
+          "label": "start to finish",
+          "source": "run.db, opened read-only",
+          "note": "first session to last on a calendar, including every hour the run sat waiting for a human"
+        },
+        "sessions": {
+          "value": 24,
+          "display": "24",
+          "label": "sessions",
+          "source": "conductor history --json --limit 0"
+        },
+        "checkpointsDone": {
+          "value": 30,
+          "display": "30/32",
+          "label": "checkpoints closed",
+          "source": "conductor history --json --limit 0"
+        },
+        "checkpointsTotal": {
+          "value": 32,
+          "display": "32",
+          "label": "checkpoints planned",
+          "source": "conductor history --json --limit 0"
+        },
+        "costUsd": {
+          "value": 147.55,
+          "display": "$147.55",
+          "label": "spent",
+          "source": "conductor history --json --limit 0"
+        },
+        "tokensIn": {
+          "value": 2359418,
+          "display": "2.4M",
+          "label": "tokens in",
+          "source": "run.db, opened read-only"
+        },
+        "tokensOut": {
+          "value": 1041716,
+          "display": "1M",
+          "label": "tokens out",
+          "source": "run.db, opened read-only"
+        },
+        "cacheRead": {
+          "value": 195233736,
+          "display": "195.2M",
+          "label": "cache read",
+          "source": "run.db, opened read-only"
+        },
+        "tokens": {
+          "value": 198634870,
+          "display": "198.6M",
+          "label": "tokens",
+          "source": "run.db, opened read-only",
+          "note": "in, out and cache read together — the cache reads are most of any run's total"
+        },
+        "gatesGreen": {
+          "value": 66,
+          "display": "66/68",
+          "label": "gates green",
+          "source": "run.db, opened read-only"
+        },
+        "gatesTotal": {
+          "value": 68,
+          "display": "68",
+          "label": "gates run",
+          "source": "run.db, opened read-only"
+        },
+        "gatesRed": {
+          "value": 2,
+          "display": "2",
+          "label": "gates red",
+          "source": "run.db, opened read-only",
+          "note": "every one of them required: no gate in this corpus was skipped or optional"
+        },
+        "rollovers": {
+          "value": 0,
+          "display": "0",
+          "label": "rollovers",
+          "source": "run.db, opened read-only"
+        },
+        "softBreaks": {
+          "value": 3,
+          "display": "3",
+          "label": "soft breaks",
+          "source": "run.db, opened read-only"
+        },
+        "ownerApprovals": {
+          "value": 0,
+          "display": "0",
+          "label": "owner approvals",
+          "source": "run.db, opened read-only"
+        },
+        "bugsFiled": {
+          "value": 13,
+          "display": "13",
+          "label": "bugs filed",
+          "source": "run.db, opened read-only"
+        },
+        "ledgerEntries": {
+          "value": 50,
+          "display": "50",
+          "label": "ledger entries",
+          "source": "run.db, opened read-only"
+        },
+        "tokensPerCheckpoint": {
+          "value": 6621162,
+          "display": "6.6M",
+          "label": "tokens per checkpoint closed",
+          "source": "conductor money --run <run> --json",
+          "note": "every token the run spent, over the 30 checkpoints it closed"
+        },
+        "costPerMillionTokens": {
+          "value": 0.7428,
+          "display": "$0.74",
+          "label": "per million tokens, blended",
+          "source": "conductor money --run <run> --json",
+          "note": "what the run paid for a million tokens of any kind — the cache reads are most of them, and they are the cheap ones"
+        },
+        "cacheReadShare": {
+          "value": 0.98288,
+          "display": "98.3%",
+          "label": "of the run's tokens were cache reads",
+          "source": "conductor money --run <run> --json"
+        },
+        "dearestStageCostUsd": {
+          "value": 46.58,
+          "display": "$46.58",
+          "label": "in the run's dearest single stage",
+          "source": "conductor money --run <run> --json",
+          "note": "the dearest of the 4 stages this run ran"
+        },
+        "dearestStageShare": {
+          "value": 0.31568652700495436,
+          "display": "31.6%",
+          "label": "of the run, spent in that one stage",
+          "source": "conductor money --run <run> --json"
+        },
+        "dearestStageSessions": {
+          "value": 5,
+          "display": "5",
+          "label": "sessions in that stage",
+          "source": "conductor money --run <run> --json",
+          "note": "of the 24 the whole run took"
+        },
+        "dearestStageCheckpoints": {
+          "value": 2,
+          "display": "2",
+          "label": "checkpoints closed in it",
+          "source": "conductor money --run <run> --json"
+        }
+      }
+    },
+    "the-era-after-the-release": {
+      "label": "the-era-after-the-release",
+      "scenario": "The era after that release - gates an agent cannot game, and a courier that carries a run to a phone - parked one checkpoint short at a ship step only a person can perform, and released by hand from that park rather than by resuming the run",
+      "repoKey": "orchestrator",
+      "status": "abandoned",
+      "startedUtc": "2026-08-18T18:09:25.5668746+00:00",
+      "endedUtc": "2026-08-19T19:45:31.1832606Z",
+      "runClosed": false,
+      "figures": {
+        "startedOn": {
+          "value": 1787076566628,
+          "display": "18 Aug 2026",
+          "label": "started",
+          "source": "run.db, opened read-only"
+        },
+        "endedOn": {
+          "value": 1787168731183,
+          "display": "19 Aug 2026",
+          "label": "last active",
+          "source": "run.db, opened read-only",
+          "note": "the engine exited without closing the record, so this is the last session's end rather than a recorded finish"
+        },
+        "engineTime": {
+          "value": 52723714,
+          "display": "14h 39m",
+          "label": "of engine time",
+          "source": "run.db, opened read-only",
+          "note": "the session durations added up — how long the machine was actually working, gaps excluded"
+        },
+        "elapsed": {
+          "value": 92164555,
+          "display": "1d 1h",
+          "label": "start to finish",
+          "source": "run.db, opened read-only",
+          "note": "first session to last on a calendar, including every hour the run sat waiting for a human"
+        },
+        "sessions": {
+          "value": 23,
+          "display": "23",
+          "label": "sessions",
+          "source": "conductor history --json --limit 0"
+        },
+        "checkpointsDone": {
+          "value": 23,
+          "display": "23/24",
+          "label": "checkpoints closed",
+          "source": "conductor history --json --limit 0"
+        },
+        "checkpointsTotal": {
+          "value": 24,
+          "display": "24",
+          "label": "checkpoints planned",
+          "source": "conductor history --json --limit 0"
+        },
+        "costUsd": {
+          "value": 324.01,
+          "display": "$324.01",
+          "label": "spent",
+          "source": "conductor history --json --limit 0"
+        },
+        "tokensIn": {
+          "value": 4385032,
+          "display": "4.4M",
+          "label": "tokens in",
+          "source": "run.db, opened read-only"
+        },
+        "tokensOut": {
+          "value": 2090882,
+          "display": "2.1M",
+          "label": "tokens out",
+          "source": "run.db, opened read-only"
+        },
+        "cacheRead": {
+          "value": 407774791,
+          "display": "407.8M",
+          "label": "cache read",
+          "source": "run.db, opened read-only"
+        },
+        "tokens": {
+          "value": 414250705,
+          "display": "414.3M",
+          "label": "tokens",
+          "source": "run.db, opened read-only",
+          "note": "in, out and cache read together — the cache reads are most of any run's total"
+        },
+        "gatesGreen": {
+          "value": 67,
+          "display": "67/68",
+          "label": "gates green",
+          "source": "run.db, opened read-only"
+        },
+        "gatesTotal": {
+          "value": 68,
+          "display": "68",
+          "label": "gates run",
+          "source": "run.db, opened read-only"
+        },
+        "gatesRed": {
+          "value": 1,
+          "display": "1",
+          "label": "gates red",
+          "source": "run.db, opened read-only",
+          "note": "every one of them required: no gate in this corpus was skipped or optional"
+        },
+        "rollovers": {
+          "value": 0,
+          "display": "0",
+          "label": "rollovers",
+          "source": "run.db, opened read-only"
+        },
+        "softBreaks": {
+          "value": 6,
+          "display": "6",
+          "label": "soft breaks",
+          "source": "run.db, opened read-only"
+        },
+        "ownerApprovals": {
+          "value": 1,
+          "display": "1",
+          "label": "owner approvals",
+          "source": "run.db, opened read-only"
+        },
+        "bugsFiled": {
+          "value": 13,
+          "display": "13",
+          "label": "bugs filed",
+          "source": "run.db, opened read-only"
+        },
+        "ledgerEntries": {
+          "value": 86,
+          "display": "86",
+          "label": "ledger entries",
+          "source": "run.db, opened read-only"
+        },
+        "tokensPerCheckpoint": {
+          "value": 18010900,
+          "display": "18M",
+          "label": "tokens per checkpoint closed",
+          "source": "conductor money --run <run> --json",
+          "note": "every token the run spent, over the 23 checkpoints it closed"
+        },
+        "costPerMillionTokens": {
+          "value": 0.7821,
+          "display": "$0.78",
+          "label": "per million tokens, blended",
+          "source": "conductor money --run <run> --json",
+          "note": "what the run paid for a million tokens of any kind — the cache reads are most of them, and they are the cheap ones"
+        },
+        "cacheReadShare": {
+          "value": 0.98437,
+          "display": "98.4%",
+          "label": "of the run's tokens were cache reads",
+          "source": "conductor money --run <run> --json"
+        },
+        "dearestStageCostUsd": {
+          "value": 89.67,
+          "display": "$89.67",
+          "label": "in the run's dearest single stage",
+          "source": "conductor money --run <run> --json",
+          "note": "the dearest of the 6 stages this run ran"
+        },
+        "dearestStageShare": {
+          "value": 0.2767570303590526,
+          "display": "27.7%",
+          "label": "of the run, spent in that one stage",
+          "source": "conductor money --run <run> --json"
+        },
+        "dearestStageSessions": {
+          "value": 5,
+          "display": "5",
+          "label": "sessions in that stage",
+          "source": "conductor money --run <run> --json",
+          "note": "of the 23 the whole run took"
+        },
+        "dearestStageCheckpoints": {
+          "value": 5,
+          "display": "5",
+          "label": "checkpoints closed in it",
+          "source": "conductor money --run <run> --json"
+        }
+      }
     }
   },
   "windows": {
@@ -5660,6 +6023,274 @@
           "display": "360",
           "label": "largest session that closed a checkpoint",
           "source": "conductor budget <run> --json"
+        }
+      }
+    },
+    "the-release-era-capped-32m": {
+      "key": "the-release-era-capped-32m",
+      "run": "the-release-era",
+      "capMeasured": true,
+      "scenario": "The orchestrator's own release era - seven stages of hardening and an open door for other people's plans - ended by hand at the ship stage once the release it was for was out — sessions 2 to 25, under a measured ceiling",
+      "figures": {
+        "windowSessions": {
+          "value": 24,
+          "display": "24",
+          "label": "sessions in this window",
+          "source": "conductor budget <run> --json"
+        },
+        "windowCostedSessions": {
+          "value": 15,
+          "display": "15",
+          "label": "of them recorded tokens",
+          "source": "conductor budget <run> --json",
+          "note": "the divisor for every per-session figure here: a session that recorded none cannot be averaged"
+        },
+        "windowCheckpoints": {
+          "value": 30,
+          "display": "30",
+          "label": "checkpoints closed",
+          "source": "conductor budget <run> --json"
+        },
+        "windowTokens": {
+          "value": 198634870,
+          "display": "198.6M",
+          "label": "tokens spent in the window",
+          "source": "conductor budget <run> --json"
+        },
+        "windowTokensPerCheckpoint": {
+          "value": 6621162,
+          "display": "6.6M",
+          "label": "tokens per checkpoint closed",
+          "source": "conductor budget <run> --json",
+          "note": "this window's tokens over this window's checkpoints — never one window's cost over another's count"
+        },
+        "windowRollovers": {
+          "value": 0,
+          "display": "0/24",
+          "label": "sessions killed at the ceiling",
+          "source": "conductor budget <run> --json"
+        },
+        "windowRolloverRate": {
+          "value": 0,
+          "display": "0%",
+          "label": "rollover rate",
+          "source": "conductor budget <run> --json"
+        },
+        "windowFloor": {
+          "value": 2948834,
+          "display": "2.9M",
+          "label": "floor — the cheapest session in the window",
+          "source": "conductor budget <run> --json"
+        },
+        "windowMedianCloser": {
+          "value": 21474219,
+          "display": "21.5M",
+          "label": "median session that closed a checkpoint",
+          "source": "conductor budget <run> --json",
+          "note": "over the 9 sessions in this window that closed one"
+        },
+        "windowMaxCloser": {
+          "value": 25561873,
+          "display": "25.6M",
+          "label": "largest session that closed a checkpoint",
+          "source": "conductor budget <run> --json"
+        },
+        "windowCap": {
+          "value": 32000000,
+          "display": "32M",
+          "label": "ceiling in force",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudge": {
+          "value": 22423885,
+          "display": "22.4M",
+          "label": "where the cooperative break fired",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudgeVsFloor": {
+          "value": 7.604322589877897,
+          "display": "7.6x",
+          "label": "the nudge, against this window's floor",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudgeVsMedianCloser": {
+          "value": 1.044223540795593,
+          "display": "1.04x",
+          "label": "the nudge, against the median closing session",
+          "source": "conductor budget <run> --json",
+          "note": "below one means the typical session that finished something was interrupted before it could have"
+        },
+        "windowHeadroom": {
+          "value": 9576115,
+          "display": "9.6M",
+          "label": "left between the nudge and the ceiling",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudged": {
+          "value": 3,
+          "display": "3",
+          "label": "sessions that were nudged",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudgesHonoured": {
+          "value": 3,
+          "display": "3",
+          "label": "of them stopped and ended clean",
+          "source": "conductor budget <run> --json"
+        },
+        "windowKilledAfterANudge": {
+          "value": 0,
+          "display": "0",
+          "label": "were nudged, carried on, and were killed",
+          "source": "conductor budget <run> --json"
+        },
+        "windowWrapUp": {
+          "value": 2280431,
+          "display": "2.3M",
+          "label": "median wrap-up after a nudge",
+          "source": "conductor budget <run> --json",
+          "note": "measured over the 3 sessions here that took one and stopped"
+        },
+        "windowHeadroomVsWrapUp": {
+          "value": 4.199256631750752,
+          "display": "4.2x",
+          "label": "headroom, against the measured wrap-up",
+          "source": "conductor budget <run> --json",
+          "note": "the reserve is absolute: a session needs the same tokens to finish whatever the ceiling is"
+        }
+      }
+    },
+    "the-era-after-the-release-capped-32m": {
+      "key": "the-era-after-the-release-capped-32m",
+      "run": "the-era-after-the-release",
+      "capMeasured": true,
+      "scenario": "The era after that release - gates an agent cannot game, and a courier that carries a run to a phone - parked one checkpoint short at a ship step only a person can perform, and released by hand from that park rather than by resuming the run — sessions 1 to 23, under a measured ceiling",
+      "figures": {
+        "windowSessions": {
+          "value": 23,
+          "display": "23",
+          "label": "sessions in this window",
+          "source": "conductor budget <run> --json"
+        },
+        "windowCostedSessions": {
+          "value": 22,
+          "display": "22",
+          "label": "of them recorded tokens",
+          "source": "conductor budget <run> --json",
+          "note": "the divisor for every per-session figure here: a session that recorded none cannot be averaged"
+        },
+        "windowCheckpoints": {
+          "value": 23,
+          "display": "23",
+          "label": "checkpoints closed",
+          "source": "conductor budget <run> --json"
+        },
+        "windowTokens": {
+          "value": 414250705,
+          "display": "414.3M",
+          "label": "tokens spent in the window",
+          "source": "conductor budget <run> --json"
+        },
+        "windowTokensPerCheckpoint": {
+          "value": 18010900,
+          "display": "18M",
+          "label": "tokens per checkpoint closed",
+          "source": "conductor budget <run> --json",
+          "note": "this window's tokens over this window's checkpoints — never one window's cost over another's count"
+        },
+        "windowRollovers": {
+          "value": 0,
+          "display": "0/23",
+          "label": "sessions killed at the ceiling",
+          "source": "conductor budget <run> --json"
+        },
+        "windowRolloverRate": {
+          "value": 0,
+          "display": "0%",
+          "label": "rollover rate",
+          "source": "conductor budget <run> --json"
+        },
+        "windowFloor": {
+          "value": 787956,
+          "display": "788K",
+          "label": "floor — the cheapest session in the window",
+          "source": "conductor budget <run> --json"
+        },
+        "windowMedianCloser": {
+          "value": 20190016,
+          "display": "20.2M",
+          "label": "median session that closed a checkpoint",
+          "source": "conductor budget <run> --json",
+          "note": "over the 20 sessions in this window that closed one"
+        },
+        "windowMaxCloser": {
+          "value": 29980547,
+          "display": "30M",
+          "label": "largest session that closed a checkpoint",
+          "source": "conductor budget <run> --json"
+        },
+        "windowCap": {
+          "value": 32000000,
+          "display": "32M",
+          "label": "ceiling in force",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudge": {
+          "value": 27346768,
+          "display": "27.3M",
+          "label": "where the cooperative break fired",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudgeVsFloor": {
+          "value": 34.70595820071171,
+          "display": "34.71x",
+          "label": "the nudge, against this window's floor",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudgeVsMedianCloser": {
+          "value": 1.3544698528223058,
+          "display": "1.35x",
+          "label": "the nudge, against the median closing session",
+          "source": "conductor budget <run> --json",
+          "note": "below one means the typical session that finished something was interrupted before it could have"
+        },
+        "windowHeadroom": {
+          "value": 4653232,
+          "display": "4.7M",
+          "label": "left between the nudge and the ceiling",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudged": {
+          "value": 6,
+          "display": "6",
+          "label": "sessions that were nudged",
+          "source": "conductor budget <run> --json"
+        },
+        "windowNudgesHonoured": {
+          "value": 6,
+          "display": "6",
+          "label": "of them stopped and ended clean",
+          "source": "conductor budget <run> --json"
+        },
+        "windowKilledAfterANudge": {
+          "value": 0,
+          "display": "0",
+          "label": "were nudged, carried on, and were killed",
+          "source": "conductor budget <run> --json"
+        },
+        "windowWrapUp": {
+          "value": 1789594,
+          "display": "1.8M",
+          "label": "median wrap-up after a nudge",
+          "source": "conductor budget <run> --json",
+          "note": "measured over the 5 sessions here that took one and stopped"
+        },
+        "windowHeadroomVsWrapUp": {
+          "value": 2.600160706841887,
+          "display": "2.6x",
+          "label": "headroom, against the measured wrap-up",
+          "source": "conductor budget <run> --json",
+          "note": "the reserve is absolute: a session needs the same tokens to finish whatever the ceiling is"
         }
       }
     }
