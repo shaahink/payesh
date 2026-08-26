@@ -193,6 +193,77 @@ test("a run still marked running has to say whether it was abandoned or paused",
   assert.equal(built.payload.runs["the-mapped-one"].status, "abandoned");
 });
 
+test("a parked run has to say the same thing: the engine's word is not an outcome", () => {
+  /* `needs_human` says a run stopped and raised a question. It does not say
+     whether anybody answered it, so a park somebody resolved the next morning
+     and a park nobody ever came back to are the same row in the store. */
+  const parked = [fakeRun("aaaaaaaa1111", { status: "needs_human", endedUtc: null })];
+  assert.throws(
+    () =>
+      buildCorpus(
+        parked,
+        mapOf({ aaaaaaaa: { label: "the-mapped-one", scenario: "s", repoKey: "one" } })
+      ),
+    /disposition/
+  );
+
+  const built = buildCorpus(
+    parked,
+    mapOf({
+      aaaaaaaa: { label: "the-mapped-one", scenario: "s", repoKey: "one", disposition: "paused" }
+    })
+  );
+  assert.equal(built.payload.runs["the-mapped-one"].status, "paused");
+});
+
+test("a status the site paints in no role is refused where it is made, not where it renders", () => {
+  /* The store's vocabulary is the engine's and grows without asking this site:
+     `orphaned` and `needs_human` both arrived after the harvest was written.
+     Twice now a word the page gives no role to has reached corpus.json and been
+     caught by the corpus test - a backstop that only fires once the file is
+     written. The harvest refuses it instead.
+
+     Pinned with a word the engine does NOT emit, deliberately. Naming a real
+     status here dates the test: `orphaned` was this assertion's example until
+     the v0.5.0 re-harvest showed it is the same "nobody is driving this run"
+     gap as the other three and moved it into UNRESOLVED, at which point the
+     test was asserting the opposite of the intended behaviour. The property is
+     that an UNKNOWN word is refused, so the fixture uses one that can never
+     become known. */
+  assert.throws(
+    () =>
+      buildCorpus(
+        [fakeRun("aaaaaaaa1111", { status: "sublimated" })],
+        mapOf({ aaaaaaaa: { label: "the-mapped-one", scenario: "s", repoKey: "one" } })
+      ),
+    /paints in no role/
+  );
+
+  /* And the four words that mean "nobody is driving this run" all resolve through
+     anonymise.json rather than being refused - the release re-harvest needed
+     exactly this for a run whose era shipped while the run itself stayed parked. */
+  for (const status of ["running", "closed", "needs_human", "orphaned"]) {
+    const resolved = buildCorpus(
+      [fakeRun("aaaaaaaa1111", { status, endedUtc: null })],
+      mapOf({
+        aaaaaaaa: { label: "the-mapped-one", scenario: "s", repoKey: "one", disposition: "abandoned" }
+      })
+    );
+    assert.equal(resolved.payload.runs["the-mapped-one"].status, "abandoned", status);
+  }
+
+  assert.throws(
+    () =>
+      buildCorpus(
+        [fakeRun("aaaaaaaa1111", { status: "running", endedUtc: null })],
+        mapOf({
+          aaaaaaaa: { label: "the-mapped-one", scenario: "s", repoKey: "one", disposition: "parked" }
+        })
+      ),
+    /paints in no role/
+  );
+});
+
 test("two runs cannot be published under one label, and a label needs a repoKey", () => {
   const same = { label: "the-same-name", scenario: "s", repoKey: "one" };
   assert.throws(

@@ -895,17 +895,57 @@ function windowFigures(w) {
     abandoned from the resumable. When those four rows were closed through the
     new verb they stopped saying `running` and started saying `closed`, and this
     function waved them straight through to a word RunTable.astro paints in no
-    role. The disposition is the answer for both. */
-const UNRESOLVED = new Set(["running", "closed"]);
+    role. The disposition is the answer for both.
+
+    `needs_human` is the third word for the same gap, and this era added rows of
+    it. The engine writes it when a run stops and raises a question - a park. It
+    says the run is waiting on a person; it says nothing about whether the person
+    came back. A park somebody answered the next morning and a park nobody ever
+    returned to are the same row, so it resolves through `anonymise.json` like
+    the other two.
+
+    `orphaned` is the fourth, and the re-harvest at the v0.5.0 release is what
+    found it: the engine writes it when liveness reconciliation notices a run
+    whose engine is gone. Same gap again - it says nobody is driving the run, not
+    how the work ended. The era this row belongs to shipped; the RUN was never
+    resumed. Both facts are true and only `anonymise.json` can hold the second
+    one, so the word joins the set rather than reaching a page. */
+const UNRESOLVED = new Set(["running", "closed", "needs_human", "orphaned"]);
+
+/** The four words the site can actually paint.
+    ---------------------------------------------------------------------------
+    RunTable.astro, RunCards.astro and EvidenceStrip.astro give a role to these
+    and to nothing else; anything else renders as unstyled text beside runs whose
+    state the page does colour. `test/corpus.test.mjs` has caught that twice now,
+    which means twice it shipped as far as a test rather than being refused where
+    it was made. The store's vocabulary is the engine's and grows without asking
+    this site - `orphaned` and `needs_human` both arrived after the harvest was
+    written - so the machine refuses a word it cannot paint rather than passing
+    it through for a page to mishandle. */
+const PUBLISHABLE = new Set(["completed", "abandoned", "paused", "aborted"]);
 
 function disposition(run, mapped) {
+  const resolved = resolveStatus(run, mapped);
+  if (!PUBLISHABLE.has(resolved)) {
+    throw new Error(
+      `run ${short(run.runId)} ("${mapped.label}") resolves to status "${resolved}", which this ` +
+        `site paints in no role - it would render as unstyled text beside runs whose state the ` +
+        `page does colour. Either give it a "disposition" in anonymise.json that is one of ` +
+        `${[...PUBLISHABLE].join(", ")}, or teach the three status roles a new word first.`
+    );
+  }
+  return resolved;
+}
+
+function resolveStatus(run, mapped) {
   if (!UNRESOLVED.has(run.status.toLowerCase())) return run.status.toLowerCase();
   if (!mapped.disposition) {
     throw new Error(
       `anonymise.json: run ${short(run.runId)} ("${mapped.label}") is marked ${run.status} in the ` +
-        `store, so it needs a "disposition" — "abandoned" or "paused". The store cannot tell a ` +
-        `July run whose engine exited from one somebody means to resume, and publishing the ` +
-        `wrong one of those is publishing a lie about whether the work is finished.`
+        `store, so it needs a "disposition" - "abandoned" or "paused". None of "running", ` +
+        `"closed" or "needs_human" can tell a July run whose engine exited from one somebody means ` +
+        `to resume, and publishing the wrong one of those is publishing a lie about whether the ` +
+        `work is finished.`
     );
   }
   return mapped.disposition;

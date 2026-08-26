@@ -93,6 +93,17 @@
       "label": "the-rehearsal",
       "scenario": "A rehearsal of one engine feature end to end before it was let near real work",
       "repoKey": "orchestrator"
+    },
+    "9647f1b8": {
+      "label": "the-release-era",
+      "scenario": "The orchestrator's own release era - seven stages of hardening and an open door for other people's plans - ended by hand at the ship stage once the release it was for was out",
+      "repoKey": "orchestrator"
+    },
+    "9491891f": {
+      "label": "the-era-after-the-release",
+      "scenario": "The era after that release - gates an agent cannot game, and a courier that carries a run to a phone - parked one checkpoint short at a ship step only a person can perform, and released by hand from that park rather than by resuming the run",
+      "repoKey": "orchestrator",
+      "disposition": "abandoned"
     }
   }
 }

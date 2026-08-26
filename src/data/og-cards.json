@@ -1,21 +1,21 @@
 {
-  "corpusGeneratedAtUtc": "2026-08-07T11:34:51.033Z",
+  "corpusGeneratedAtUtc": "2026-08-26T21:50:25.809Z",
   "cards": {
     "concepts": {
       "png": "/og/concepts.png",
-      "text": "Payesh payesh.vercel.app The concepts Ten concepts in agentic engineering, each one worked end to end in a real orchestrator. 340 sessions $10.51 per checkpoint closed 167 bugs filed"
+      "text": "Payesh payesh.vercel.app The concepts Ten concepts in agentic engineering, each one worked end to end in a real orchestrator. 387 sessions $10.26 per checkpoint closed 193 bugs filed"
     },
     "articles": {
       "png": "/og/articles.png",
-      "text": "Payesh payesh.vercel.app The articles Longer pieces on cost, verification, budgets, and telemetry you cannot trust. 29 gates red 53 rollovers 98.3% of the corpus's tokens were cache reads"
+      "text": "Payesh payesh.vercel.app The articles Longer pieces on cost, verification, budgets, and telemetry you cannot trust. 32 gates red 53 rollovers 98.3% of the corpus's tokens were cache reads"
     },
     "runs": {
       "png": "/og/runs.png",
-      "text": "Payesh payesh.vercel.app The runs Reports from real autonomous runs, published as scenarios rather than as clients. 18 runs 7 repositories 6/18 runs that ever saw a red gate"
+      "text": "Payesh payesh.vercel.app The runs Reports from real autonomous runs, published as scenarios rather than as clients. 20 runs 7 repositories 8/20 runs that ever saw a red gate"
     },
     "home": {
       "png": "/og/home.png",
-      "text": "Payesh payesh.vercel.app A field guide to agentic engineering A month of autonomous runs against real repositories, and the record they kept — recomputed, not estimated. 18 runs 287/300 checkpoints closed $3,016.29 spent across the corpus"
+      "text": "Payesh payesh.vercel.app A field guide to agentic engineering A month of autonomous runs against real repositories, and the record they kept — recomputed, not estimated. 20 runs 340/356 checkpoints closed $3,487.85 spent across the corpus"
     }
   }
 }
