@@ -65,6 +65,30 @@ export const PUBLIC_NAMES = [
   "site-template"
 ];
 
+/** Whether a repository directory is one of the public repositories.
+    ---------------------------------------------------------------------------
+    By its canonical name, or by a name that begins with one and a separator.
+    The store records the directory each run happened in, and a public
+    repository is not always checked out under its own name: a worktree is
+    `conductor-<branch>`, the rehearsal harness names its copies
+    `conductor-w5-<hash>`, and a pre-release branch of devcontext2 lived in
+    `DevContext2-desktop`. Each of those runs that repository's own plans under
+    that repository's own titles, and each was being judged by basename as a
+    private client — so `desktop` was a forbidden token, and a plan title on a
+    public branch was forbidden wording that no page could say (bugs #47 and
+    #83, one directory removed from the cases that were fixed first).
+
+    The separator is required: `conductorx` is somebody else's name, and a
+    checkout is `conductor-x`. Nothing here reaches the machine path, which is
+    kept for every run that is not this site's own. */
+export const isPublicRepository = (name, publicNames = PUBLIC_NAMES) => {
+  const key = String(name ?? "").toLowerCase();
+  return publicNames.some((own) => {
+    const prefix = own.toLowerCase();
+    return key === prefix || (key.startsWith(prefix) && /[-_.]/.test(key.charAt(prefix.length)));
+  });
+};
+
 /** Words that identify nothing, in a repository path or a plan name.
     ---------------------------------------------------------------------------
     Deliberately short. The real allowlist is the published vocabulary, which
@@ -195,7 +219,9 @@ export function publishedVocabulary(anonymise) {
     title into a sentence.
 
     `self` is dropped entirely. This site's own run is in the same store, and
-    this site is allowed to be about itself. */
+    this site is allowed to be about itself. A checkout of any other PUBLIC
+    repository — `isPublicRepository`, which also recognises a worktree or a
+    rehearsal copy named after one — contributes only its machine path. */
 /** No derived list at all: the shapes still fire, every named source is empty.
     ---------------------------------------------------------------------------
     What `--shapes` runs with on a machine that has no run store. Named rather
@@ -259,11 +285,16 @@ export function forbidden(runs, { anonymise, self = "conductor-site" } = {}) {
        MULTI-word name never poisoned its parts; the whole-name check just never
        asked. Nothing is lost: the repository PATH is kept separately below the
        8-character floor, so `C:\code\website` is still forbidden. It is the
-       bare noun, which identifies nobody, that is exempt. */
-    if (!allowed.has(repoName.toLowerCase()))
+       bare noun, which identifies nobody, that is exempt.
+
+       The same judgement, one level up: a checkout of a PUBLIC repository is
+       that repository, whatever the directory is called. Its name and the words
+       inside it are a public project's branch names, not a client's. */
+    const ours = isPublicRepository(repoName, PUBLIC_NAMES);
+    if (!ours && !allowed.has(repoName.toLowerCase()))
       keep(names, repoName, "a private repository name", 4);
 
-    keepTokens(repoName, "a private repository name");
+    if (!ours) keepTokens(repoName, "a private repository name");
 
     /* A run in a repository this site is ALLOWED to name is not a secret run.
        The rule already says so for the repository's own name — `conductor` is in
@@ -272,12 +303,15 @@ export function forbidden(runs, { anonymise, self = "conductor-site" } = {}) {
        karvan era's run in `C:/code/conductor` is called "the engine knows what
        it did and what it cost"; that sentence is in this engine's own README,
        CHANGELOG and release notes, and forbidding it meant the field guide could
-       not write "the engine knows" on a page about its own subject.
+       not write "the engine knows" on a page about its own subject. And it was
+       said of the canonical directory only: the same engine's run from a
+       worktree called `conductor-cihealth` was still a secret run, with "the
+       public repos go green" — its plan title — as forbidden wording.
 
        Scoped to PUBLIC repositories on purpose. A private repository's run slug
        stays secret in all three fields — that is the case the check exists for,
        and `harrowgate-linens` in the fixtures still proves it. */
-    if (publicNames.has(repoName.toLowerCase())) continue;
+    if (ours) continue;
 
     keep(names, run.slug, "a run's real name", 4);
 

@@ -17,7 +17,9 @@ import {
   EMPTY_LIST,
   PUBLIC_NAMES,
   SHAPES,
+  audit,
   forbidden,
+  isPublicRepository,
   isVendor,
   lastSegment,
   phrasesOf,
@@ -134,6 +136,40 @@ test("a private repository whose whole name is an ordinary word is not an identi
     { anonymise: ANONYMISE }
   );
   assert.ok(has(distinctive.names, "harrowgate"), "a distinctive one-word name is still forbidden");
+
+  /* And the judgement is `allowed`, not a second list of nouns: a repository
+     named exactly a word out of the published vocabulary — `retail`, from the
+     fixture's repoKey — is a word this site says on purpose, so it is not an
+     identity either. That is the set keepTokens() has always consulted, and
+     the two checks now consult the same one. */
+  const published = forbidden(
+    [...HISTORY, { runId: "5".repeat(32), repo: "C:\\code\\retail", plan: "", runDb: "", slug: "a-quiet-round" }],
+    { anonymise: ANONYMISE }
+  );
+  assert.ok(!has(published.names, "retail"), "a published word is not an identity");
+  assert.ok(!has(published.tokens, "retail"));
+  assert.ok(published.paths.some((entry) => entry.text === "C:\\code\\retail"), "the path still is");
+});
+
+test("a page's schema.org WebSite is not a private repository called website", () => {
+  /* Bug #41's exact surface. Every built page carries `"@type":"WebSite"` in
+     its JSON-LD and most say "website" somewhere in prose; 404.html does both.
+     Against a store with a private directory called `website`, the whole build
+     was 22 pages of findings. Matching is case-insensitive on purpose — a leak
+     in Title Case is still a leak — so the exemption has to hold in every case
+     too, and it is proved here through `audit()`, the way the build is read. */
+  const list = forbidden(
+    [...HISTORY, { runId: "6".repeat(32), repo: "C:\\code\\website", plan: "", runDb: "", slug: "a-quiet-round" }],
+    { anonymise: ANONYMISE }
+  );
+  const page =
+    '<script type="application/ld+json">{"@type":"WebSite","name":"Payesh"}</script>' +
+    "<p>This Website has no page at that address. The WEBSITE map is below.</p>";
+  assert.deepEqual(audit({ files: [["404.html", page]], list, notePhrases: new Set() }), []);
+
+  /* The identifying form is the path, and the same page fails on it. */
+  const leaked = audit({ files: [["404.html", `${page} C:\\code\\website`]], list, notePhrases: new Set() });
+  assert.ok(leaked.some((f) => f.kind === "a repository path"), "the path is the leak, and it still is one");
 });
 
 test("a run in a public repository is not a secret run", () => {
@@ -172,6 +208,80 @@ test("a run in a public repository is not a secret run", () => {
      name and its phrases stay forbidden. */
   const { names, phrases } = list();
   assert.ok(names.length > 0 && phrases.size > 0, "the private fixtures still produce secrets");
+
+  /* The label that failed, as the figure renders it. */
+  assert.deepEqual(scan('<span class="fig-label">what the engine knows</span>', withPublic), []);
+});
+
+test("a checkout of a public repository is that repository", () => {
+  /* The store records the directory each run happened in, and a public
+     repository is not always checked out under its own name: a worktree is
+     `conductor-<branch>`, the rehearsal harness names its copies
+     `conductor-w5-<hash>`, and a pre-release branch of devcontext2 lived in
+     `DevContext2-desktop`. Judged by basename alone those are private clients,
+     so `desktop` was a forbidden token — the 2026-08-13 nuisance the vendor
+     predicate records — and a plan title on a public branch was forbidden
+     wording. Bug #83, one directory removed from the case fixed above. */
+  assert.ok(isPublicRepository("conductor") && isPublicRepository("Conductor"));
+  assert.ok(isPublicRepository("conductor-cihealth") && isPublicRepository("DevContext2-desktop"));
+  assert.ok(isPublicRepository("conductor_w5.copy"), "any separator");
+  assert.ok(!isPublicRepository("conductorx"), "a separator is required — that is somebody else's name");
+  assert.ok(!isPublicRepository("pemberly-conductor"), "and the public name has to come first");
+  assert.ok(!isPublicRepository("") && !isPublicRepository(undefined));
+
+  const checkout = forbidden(
+    [
+      ...HISTORY,
+      {
+        runId: "7".repeat(32),
+        repo: "C:\\code\\conductor-linenround",
+        plan: "",
+        runDb: "",
+        slug: "conductor-linenround-the-ordinary-words-go-green-1a2b3c4d"
+      },
+      {
+        runId: "8".repeat(32),
+        repo: "C:\\code\\DevContext2-desktop",
+        plan: "",
+        runDb: "",
+        slug: "devcontext2-desktop-pre-release-desktop"
+      }
+    ],
+    { anonymise: ANONYMISE }
+  );
+  assert.ok(!has(checkout.names, "conductor-linenround") && !has(checkout.names, "devcontext2-desktop"));
+  assert.ok(
+    !has(checkout.tokens, "linenround") && !has(checkout.tokens, "desktop"),
+    "a branch name of a public repository is not a client"
+  );
+  assert.ok(!has(checkout.names, "conductor-linenround-the-ordinary-words-go-green-1a2b3c4d"));
+  for (const phrase of ["the ordinary words", "ordinary words go", "words go green"]) {
+    assert.ok(!checkout.phrases.has(phrase), `"${phrase}" is a public plan title, not a secret`);
+  }
+  assert.ok(
+    checkout.paths.some((entry) => entry.text === "C:\\code\\conductor-linenround") &&
+      checkout.paths.some((entry) => entry.text === "C:\\code\\DevContext2-desktop"),
+    "the machine paths are still forbidden — public repo, private disk"
+  );
+
+  /* The negative control: a private repository that merely CONTAINS a public
+     name keeps all three fields. */
+  const contains = forbidden(
+    [
+      ...HISTORY,
+      {
+        runId: "9".repeat(32),
+        repo: "C:\\code\\pemberly-conductor",
+        plan: "",
+        runDb: "",
+        slug: "pemberly-conductor-the-autumn-catalogue-build"
+      }
+    ],
+    { anonymise: ANONYMISE }
+  );
+  assert.ok(has(contains.names, "pemberly-conductor") && has(contains.tokens, "pemberly"));
+  assert.ok(has(contains.names, "pemberly-conductor-the-autumn-catalogue-build"));
+  assert.ok(contains.phrases.has("the autumn catalogue"));
 });
 
 test("run names are not a token source, because they are English", () => {
